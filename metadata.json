@@ -1,0 +1,6 @@
+{
+  "name": "LUDO MASTER",
+  "description": "Premium offline-first Ludo board game with Classic, Dark, Wooden, Premium, and Neon themes, smart AI opponents, local profiles, and PWA support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

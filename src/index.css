@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    font-family: "Avenir Next", "Segoe UI", "Trebuchet MS", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    user-select: none;
+  }
+
+  input,
+  textarea,
+  select {
+    user-select: text;
+  }
+
+  button {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #eab308;
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: "Georgia", "Palatino Linotype", "Book Antiqua", serif;
+  letter-spacing: 0.02em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth 3D-style dice tumbling animation */
+@keyframes dice-tumble {
+  0% {
+    transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1);
+  }
+  25% {
+    transform: rotateX(180deg) rotateY(90deg) rotateZ(45deg) scale(1.08);
+  }
+  50% {
+    transform: rotateX(360deg) rotateY(180deg) rotateZ(120deg) scale(0.96);
+  }
+  75% {
+    transform: rotateX(540deg) rotateY(270deg) rotateZ(210deg) scale(1.06);
+  }
+  100% {
+    transform: rotateX(720deg) rotateY(360deg) rotateZ(360deg) scale(1);
+  }
+}
+
+@keyframes dice-settle {
+  0% {
+    transform: scale(1.14);
+  }
+  60% {
+    transform: scale(0.95);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-dice-roll {
+  animation: dice-tumble 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-dice-settle {
+  animation: dice-settle 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Token selection pulse & board effects */
+@keyframes token-ring-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(1.24);
+    opacity: 0.35;
+  }
+}
+
+@keyframes effect-ripple {
+  0% {
+    transform: scale(0.35);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+@keyframes float-in {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-float-in {
+  animation: float-in 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.token-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: token-ring-pulse 1.05s ease-in-out infinite;
+}
+
+.board-effect-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: effect-ripple 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.token-group-transition {
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Safe area padding helpers for mobile */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
+
+/* Ludo King royal tabletop pattern (pure CSS, zero external assets) */
+.felt-backdrop {
+  background-image:
+    radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.14), transparent 58%),
+    radial-gradient(circle at 15% 12%, rgba(250, 204, 21, 0.11), transparent 36%),
+    radial-gradient(circle at 85% 88%, rgba(0, 0, 0, 0.34), transparent 52%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 2px,
+      transparent 2px,
+      transparent 22px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 2px,
+      transparent 2px,
+      transparent 22px
+    );
+}
+
+@keyframes turn-arrow-bounce {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes turn-arrow-bounce-left {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-5px);
+  }
+}
+
+@keyframes active-pod-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 2px #fde047, 0 0 18px rgba(250, 204, 21, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 3px #ffffff, 0 0 28px rgba(250, 204, 21, 0.9);
+  }
+}
+
+.animate-turn-arrow-right {
+  animation: turn-arrow-bounce 0.75s ease-in-out infinite;
+}
+
+.animate-turn-arrow-left {
+  animation: turn-arrow-bounce-left 0.75s ease-in-out infinite;
+}
+
+.animate-active-pod {
+  animation: active-pod-glow 1.1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-dice-roll,
+  .animate-dice-settle,
+  .token-pulse-ring,
+  .board-effect-ring,
+  .animate-float-in,
+  .animate-turn-arrow-right,
+  .animate-turn-arrow-left,
+  .animate-active-pod {
+    animation: none !important;
+  }
+  .token-group-transition {
+    transition: none !important;
+  }
+}
