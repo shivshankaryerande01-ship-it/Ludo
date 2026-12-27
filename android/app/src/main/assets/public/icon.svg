@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#0f3d26"/>
+  <rect x="44" y="44" width="424" height="424" rx="64" fill="#f8f5ec" stroke="#d9b44a" stroke-width="12"/>
+  <!-- Four classic quadrants -->
+  <rect x="64" y="64" width="160" height="160" rx="28" fill="#d63031"/>
+  <rect x="288" y="64" width="160" height="160" rx="28" fill="#1b9e56"/>
+  <rect x="64" y="288" width="160" height="160" rx="28" fill="#2563eb"/>
+  <rect x="288" y="288" width="160" height="160" rx="28" fill="#eab308"/>
+  <!-- Inner white yards -->
+  <rect x="92" y="92" width="104" height="104" rx="18" fill="#fffaf0"/>
+  <rect x="316" y="92" width="104" height="104" rx="18" fill="#fffaf0"/>
+  <rect x="92" y="316" width="104" height="104" rx="18" fill="#fffaf0"/>
+  <rect x="316" y="316" width="104" height="104" rx="18" fill="#fffaf0"/>
+  <!-- Tokens in yards -->
+  <circle cx="122" cy="122" r="14" fill="#d63031"/>
+  <circle cx="166" cy="122" r="14" fill="#d63031"/>
+  <circle cx="122" cy="166" r="14" fill="#d63031"/>
+  <circle cx="166" cy="166" r="14" fill="#d63031"/>
+  <circle cx="346" cy="122" r="14" fill="#1b9e56"/>
+  <circle cx="390" cy="122" r="14" fill="#1b9e56"/>
+  <circle cx="346" cy="166" r="14" fill="#1b9e56"/>
+  <circle cx="390" cy="166" r="14" fill="#1b9e56"/>
+  <circle cx="122" cy="346" r="14" fill="#2563eb"/>
+  <circle cx="166" cy="346" r="14" fill="#2563eb"/>
+  <circle cx="122" cy="390" r="14" fill="#2563eb"/>
+  <circle cx="166" cy="390" r="14" fill="#2563eb"/>
+  <circle cx="346" cy="346" r="14" fill="#eab308"/>
+  <circle cx="390" cy="346" r="14" fill="#eab308"/>
+  <circle cx="346" cy="390" r="14" fill="#eab308"/>
+  <circle cx="390" cy="390" r="14" fill="#eab308"/>
+  <!-- Center finishing triangles -->
+  <polygon points="224,224 288,224 256,256" fill="#1b9e56"/>
+  <polygon points="288,224 288,288 256,256" fill="#eab308"/>
+  <polygon points="288,288 224,288 256,256" fill="#2563eb"/>
+  <polygon points="224,288 224,224 256,256" fill="#d63031"/>
+  <!-- Center crown disc -->
+  <circle cx="256" cy="256" r="24" fill="#fffaf0" stroke="#d9b44a" stroke-width="5"/>
+  <path d="M244 264 L246 250 L256 256 L266 250 L268 264 Z" fill="#d9b44a"/>
+</svg>
